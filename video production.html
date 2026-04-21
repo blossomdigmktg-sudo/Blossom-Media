@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Video Production</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #f8f8f9; overflow-x: hidden; color: #000; }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 7.5vw, 88px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: #f8f8f9;
+    font-weight: 700;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 5.5vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #000000;
+    text-transform: uppercase;
+  }
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(18px, 2.2vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #111111;
+  }
+  h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(13px, 1.1vw, 15px);
+    letter-spacing: 0.05em;
+    color: #e89020;
+    margin-bottom: 14px;
+  }
+  h5 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  /* OFFCANVAS */
+  .offcanvas {
+    position: fixed; inset: 0; z-index: 999;
+    display: grid; grid-template-columns: 1fr 1fr;
+    transform: translateX(-100%);
+    transition: transform 0.5s cubic-bezier(0.77,0,0.175,1);
+  }
+  .offcanvas.open { transform: translateX(0); }
+  .oc-left {
+    background: #f8f8f9; padding: 40px 48px;
+    display: flex; flex-direction: column; gap: 48px;
+    border-right: 1px solid #e0e0e0;
+  }
+  .oc-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: .08em; color: #1a1a2e; }
+  .oc-top-row { display: flex; align-items: center; justify-content: space-between; }
+  .oc-close {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Syne', sans-serif; font-size: .8rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: #111; background: none; cursor: pointer;
+    padding: 8px 16px; border: 1px solid #ccc; border-radius: 100px; transition: all .25s;
+  }
+  .oc-close:hover { background: #111; color: #fff; border-color: #111; }
+  .oc-nav { list-style: none; display: flex; flex-direction: column; }
+  .oc-nav > li { border-bottom: 1px solid #e8e8e8; overflow: hidden; }
+  .oc-nav > li > a {
+    display: block; padding: 20px 0;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: clamp(22px, 3vw, 36px); color: #111;
+    text-decoration: none; letter-spacing: -.01em;
+    transition: color .2s, padding-left .2s; position: relative;
+  }
+  .oc-nav > li > a::after { content: '→'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: .9rem; color: #ccc; transition: color .2s; }
+  .oc-nav > li > a:hover { color: #219cca; padding-left: 8px; }
+  .oc-nav > li > a:hover::after { color: #219cca; }
+  .oc-submenu { list-style: none; padding: 0 0 12px 16px; display: none; }
+  .oc-nav li:hover .oc-submenu { display: block; }
+  .oc-submenu li a { display: block; padding: 6px 0; font-size: .88rem; color: #555; text-decoration: none; transition: color .2s; }
+  .oc-submenu li a:hover { color: #219cca; }
+  .oc-right { background: #000000; padding: 40px 48px; display: flex; flex-direction: column; }
+  .oc-right-top { display: flex; justify-content: flex-end; margin-bottom: 60px; }
+  .oc-close-right {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2); background: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .25s; color: #fff;
+  }
+  .oc-close-right:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.5); }
+  .oc-get-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; color: #fff; margin-bottom: 36px; }
+  .oc-info-block { margin-bottom: 28px; }
+  .oc-info-label { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 8px; }
+  .oc-info-val { font-size: .95rem; color: rgba(255,255,255,.85); line-height: 1.7; }
+  .oc-info-val a { color: rgba(255,255,255,.85); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); transition: border-color .2s, color .2s; }
+  .oc-info-val a:hover { color: #219cca; border-color: #219cca; }
+  .oc-socials { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .oc-soc {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,.7); font-size: .78rem; font-weight: 700;
+    text-decoration: none; transition: all .25s; font-family: 'Syne', sans-serif;
+  }
+  .oc-soc:hover { background: linear-gradient(135deg,#00A0C0,#20C0D0,#4080C0,#6060A0); border-color: transparent; color: #fff; }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px; display: flex; align-items: center; justify-content: space-between;
+    transition: background .4s, box-shadow .4s;
+  }
+  header.scrolled { background: rgba(248,248,249,.96); box-shadow: 0 1px 0 rgba(0,0,0,.06); backdrop-filter: blur(10px); }
+  .hdr-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+    letter-spacing: .1em; background: transparent; color: #fff;
+    width: 50px; height: 50px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid rgba(255,255,255,0.6); text-decoration: none; transition: all .3s;
+  }
+  header.scrolled .hdr-logo { background: #1a1a2e; color: #f8f8f9; border-color: #1a1a2e; }
+  .hdr-right { display: flex; align-items: center; gap: 20px; }
+  .header-phone {
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem;
+    letter-spacing: 0.03em; color: #fff; text-decoration: none;
+    transition: color .3s, opacity .3s; white-space: nowrap;
+  }
+  header.scrolled .header-phone { color: #1a1a2e; }
+  .header-phone:hover { opacity: 0.75; }
+  .hdr-ham {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.4);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 5px; background: none; cursor: pointer; transition: all .3s;
+  }
+  header.scrolled .hdr-ham { border-color: rgba(0,0,0,.2); }
+  .hdr-ham span { display: block; width: 18px; height: 1.5px; background: #fff; transition: background .3s; }
+  header.scrolled .hdr-ham span { background: #1a1a2e; }
+  .hdr-ham:hover { background: rgba(255,255,255,.1); }
+  @media (max-width: 600px) { .header-phone { display: none; } header { padding: 15px 20px; } }
+
+  /* HERO */
+  .hero {
+    position: relative; width: 100%; min-height: 85vh;
+    background: #020d1a; overflow: hidden; display: flex; flex-direction: column;
+  }
+  #bgCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero-body {
+    position: relative; z-index: 10; flex: 1;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 120px 48px 80px; gap: 40px;
+  }
+  .left-col { max-width: 300px; display: flex; flex-direction: column; gap: 30px; }
+  .tagline { color: #fff; font-size: 20px; font-weight: 700; line-height: 1.4; font-family: 'Syne', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+  .cta-btn {
+    display: inline-block; background: #fff; color: #000;
+    font-size: 14px; font-weight: 700; padding: 20px 36px;
+    border: none; cursor: pointer;
+    width: fit-content; letter-spacing: 0.05em; transition: all .3s; font-family: 'Syne', sans-serif;
+  }
+  .cta-btn:hover { background: #e89020; color: #fff; }
+  .right-col { flex: 1; display: flex; justify-content: flex-end; align-items: flex-end; }
+  .big-text {
+    color: #fff; font-size: clamp(50px, 9vw, 110px); font-weight: 900;
+    line-height: 0.95; text-align: right; text-transform: uppercase;
+    letter-spacing: -2px; font-family: 'Syne', sans-serif;
+    text-shadow: 0 0 30px rgba(33,156,202,0.3);
+  }
+
+  /* FOSTER SECTION */
+  .foster-section { width: 100%; background: #fff; color: #000; border-top: 1px solid rgba(0,0,0,0.1); }
+  .foster-container {
+    width: 100%; max-width: 1400px; margin: 0 auto;
+    padding: 100px 60px 0;
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    align-items: center; gap: 60px;
+  }
+  .foster-text { display: flex; flex-direction: column; gap: 28px; }
+  .foster-text p { font-size: 1rem; color: #555; line-height: 1.75; max-width: 480px; }
+  .foster-visual { display: flex; justify-content: center; align-items: center; }
+  .badge-wrap {
+    position: relative; width: 300px; height: 300px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .badge-ring-svg {
+    position: absolute; top: 0; left: 0; width: 300px; height: 300px;
+    animation: spin 14s linear infinite; transform-origin: center center;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .badge-core {
+    position: relative; z-index: 2; width: 196px; height: 196px; border-radius: 50%;
+    background: #000; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.25);
+  }
+  .badge-name { color: #fff; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: 4px; text-transform: uppercase; }
+  .badge-sub { color: rgba(255,255,255,0.55); font-family: 'DM Sans', sans-serif; font-size: 0.58rem; letter-spacing: 2.5px; text-transform: uppercase; }
+  .foster-marquee-wrap { width: 100%; max-width: 1400px; margin: 0 auto; padding: 40px 0 0; }
+  .foster-marquee-bar { width: 100%; border-top: 1px solid rgba(232,162,15,1); padding: 26px 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-block; animation: scrollText 25s linear infinite; }
+  .foster-marquee-bar:hover .marquee-track { animation-play-state: paused; }
+  .svc-item { display: inline-block; font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; color: #e8a20f; cursor: pointer; letter-spacing: 0.04em; transition: color .25s; }
+  .svc-item:hover { color: #111; }
+  .svc-sep { display: inline-block; color: #bbb; margin: 0 26px; }
+  @keyframes scrollText { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* SERVICES SECTION */
+  .services-section {
+    display: flex; align-items: flex-start;
+    min-height: 100vh; border-top: 1px solid #e5e5e5;
+    background: #fff; color: #111;
+  }
+  .services-image { position: sticky; top: 0; width: 40%; height: 100vh; flex-shrink: 0; overflow: hidden; }
+  .img-slide {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; transition: opacity 0.55s cubic-bezier(0.4,0,0.2,1); pointer-events: none;
+  }
+  .img-slide.active { opacity: 1; pointer-events: auto; }
+  .img-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .services-list { flex: 1; display: flex; flex-direction: column; border-left: 1px solid #e5e5e5; }
+  .service-row {
+    display: grid;
+    grid-template-columns: 240px 1fr 160px;
+    align-items: center;
+    gap: 200px;
+    padding: 72px 58px;
+    border-bottom: 1px solid #e5e5e5;
+    cursor: pointer;
+    transition: background 0.25s;
+    position: relative;
+  }
+  .service-row::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: #c0392b;
+    transform: scaleY(0); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); transform-origin: bottom;
+  }
+  .service-row.active::before { transform: scaleY(1); }
+  .service-row.active { background: #f0f4f8; }
+  .service-row:hover:not(.active) { background: #fafafa; }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(22px, 2.8vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #111111;
+    transition: color 0.25s;
+  }
+  .service-row.active .service-title { color: #ecb045; }
+  .service-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.85;
+    white-space: pre-line;
+  }
+  .buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  
+  background-color: #000000;   /* added */
+  color: #ffffff;              /* updated */
+  
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid #ffffff;
+  font-family: 'Syne', sans-serif;
+  transition: all 0.2s;
+  justify-self: end;
+}
+  .buy-btn:hover { background: #ecb045; color: #fff; }
+
+  /* COUNTER */
+  .counter-section { width: 100%; background: #020d1a; color: #fff; padding: 100px 48px; text-align: center; }
+  .counter-header { max-width: 800px; margin: 0 auto 80px; }
+  .counter-title { color: #fff; line-height: 1.15; margin-bottom: 24px; letter-spacing: -1px; }
+  .counter-sub { font-size: 1.05rem; color: rgba(255,255,255,0.6); font-weight: 300; line-height: 1.7; }
+  .counter-grid { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1100px; margin: 0 auto; }
+  .counter-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-right: 1px solid rgba(255,255,255,0.1); padding: 20px 40px;
+  }
+  .counter-item:last-child { border-right: none; }
+  .counter-number {
+    font-family: 'Syne', sans-serif; font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 800; color: #fff; line-height: 1; margin-bottom: 16px;
+    text-shadow: 0 0 30px rgba(33,156,202,0.35);
+  }
+  .counter-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.7); font-weight: 500; max-width: 220px; line-height: 1.5; }
+
+  /* FOOTER */
+  .site-footer { background: #0f1014; color: #ffffff; padding: 80px 0 30px; font-family: 'Syne', sans-serif; border-top: 1px solid rgba(255,255,255,0.05); }
+  .footer-container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 60px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr 1fr; gap: 40px; }
+  .footer-brand { padding-right: 20px; }
+  .footer-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; color: #fff; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+  .s-logo { width: 50px; height: 50px; background: #0c162a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-family: 'Syne', sans-serif; }
+  .footer-desc { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.6; color: #888; max-width: 250px; }
+  .site-footer h5 { color: rgba(255,255,255,0.4); margin-bottom: 24px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 14px; }
+  .footer-links a { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 400; color: #aaa; text-decoration: none; transition: color 0.3s ease, padding-left 0.3s ease; }
+  .footer-links a:hover { color: #fff; padding-left: 5px; }
+  .contact-item { margin-bottom: 18px; display: flex; align-items: flex-start; gap: 12px; }
+  .contact-icon { margin-top: 3px; color: #555; }
+  .contact-text { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 400; color: #aaa; line-height: 1.5; }
+  .contact-text strong { display: block; color: #fff; margin-bottom: 4px; font-weight: 700; }
+  .contact-text a { color: #aaa; text-decoration: none; }
+  .contact-text a:hover { color: #fff; }
+  .social-grid { display: flex; gap: 15px; margin-top: 10px; }
+  .social-link { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; transition: all 0.3s ease; }
+  .social-link:hover { background: #fff; color: #0f1014; transform: translateY(-3px); }
+  .social-link svg { width: 16px; height: 16px; fill: currentColor; }
+  .footer-bottom { margin-top: 70px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 400; color: #666; }
+
+  @media (max-width: 1100px) {
+    .service-row { grid-template-columns: 200px 1fr 140px; gap: 28px; padding: 44px 36px; }
+  }
+  @media (max-width: 1024px) {
+    .footer-container { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: span 2; margin-bottom: 20px; }
+  }
+  @media (max-width: 900px) {
+    .services-section { flex-direction: column; }
+    .services-image { position: relative; width: 100%; height: 55vw; max-height: 420px; }
+    .services-list { border-left: none; border-top: 1px solid #e5e5e5; }
+    .service-row { grid-template-columns: 1fr; gap: 20px; padding: 40px 28px; }
+    .buy-btn { justify-self: start; }
+  }
+  @media (max-width: 768px) {
+    header { padding: 16px 24px; }
+    .offcanvas { grid-template-columns: 1fr; } .oc-right { display: none; }
+    .footer-container { padding: 0 24px; grid-template-columns: 1fr; }
+    .footer-brand { grid-column: span 1; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- OFFCANVAS -->
+<div class="offcanvas" id="offcanvas">
+  <div class="oc-left">
+    <div class="oc-top-row">
+      <span class="oc-logo-text">BLOSSOM</span>
+      <button class="oc-close" onclick="toggleMenu()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        Close
+      </button>
+    </div>
+    <ul class="oc-nav">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li>
+        <a href="#">Services</a>
+        <ul class="oc-submenu">
+          <li><a href="#">Shooting Floor</a></li>
+          <li><a href="#">Video Editing</a></li>
+          <li><a href="#">Video Production</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+  <div class="oc-right">
+    <div class="oc-right-top">
+      <button class="oc-close-right" onclick="toggleMenu()" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p class="oc-get-title">Get in Touch</p>
+    <div class="oc-info-block"><span class="oc-info-label">Email</span><div class="oc-info-val"><a href="mailto:blossomitandmediaservices@gmail.com">blossomitandmediaservices@gmail.com</a></div></div>
+    <div class="oc-info-block"><span class="oc-info-label">Phone</span><div class="oc-info-val"><a href="tel:+919946099460">+91 99469 99460</a></div></div>
+    <div class="oc-info-block"><span class="oc-info-label">Location</span><div class="oc-info-val">1st Floor, Dune Centre, 7/359/34, T.K Krishnan Rd, Kunnamkulam, Kerala 680503</div></div>
+    <div class="oc-info-block">
+      <span class="oc-info-label">Follow Us</span>
+      <div class="oc-socials">
+        <a href="https://www.instagram.com/blossomshootingfloor" class="oc-soc">Ig</a>
+        <a href="https://www.youtube.com/@blossomads" class="oc-soc">Yt</a>
+        <a href="https://www.facebook.com/blossom.ads.media" class="oc-soc">Fb</a>
+        <a href="https://api.whatsapp.com/send/?phone=919946099469&text&type=phone_number&app_absent=0" class="oc-soc">Wa</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header id="hdr">
+  <a href="#" class="hdr-logo" aria-label="Blossom Home">B</a>
+    <button class="hdr-ham" onclick="toggleMenu()" aria-label="Open Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="bgCanvas"></canvas>
+  <div class="hero-body">
+    <div class="left-col">
+      <p class="tagline">Building Powerful<br>Visual Narratives</p>
+      <button class="cta-btn">Discover Services</button>
+    </div>
+    <div class="right-col">
+      <div class="big-text">VISION &amp;<br>PRODUCTION</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOSTER CREATIVITY -->
+<section class="foster-section">
+  <div class="foster-container">
+    <div class="foster-text">
+      <h2>We Foster Creativity that delivers compelling video results</h2>
+      <p>Our team builds video content from concept to editing to enhance your brand effect. We craft stories that resonate and visuals that inspire action in digital landscape.</p>
+    </div>
+    <div class="foster-visual">
+      <div class="badge-wrap">
+        <svg class="badge-ring-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="150" cy="150" r="143" fill="none" stroke="#ccc" stroke-width="0.8"/>
+          <defs><path id="rp" d="M150,150 m-130,0 a130,130 0 1,1 260,0 a130,130 0 1,1 -260,0"/></defs>
+          <text font-family="'DM Sans', sans-serif" font-size="13.5" font-weight="600" letter-spacing="5" fill="#111">
+            <textPath href="#rp" startOffset="0%">VIDEO PRODUCTION • CREATIVE STUDIO • SHOOTING FLOOR •&nbsp;&nbsp;</textPath>
+          </text>
+        </svg>
+        <div class="badge-core">
+          <span class="badge-name">BLOSSOM</span>
+          <span class="badge-sub">ADS &amp; MEDIA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foster-marquee-wrap">
+    <div class="foster-marquee-bar">
+      <div class="marquee-track">
+        <span class="svc-item">SHOOTING FLOOR</span><span class="svc-sep">|</span>
+        <span class="svc-item">VIDEO EDITING</span><span class="svc-sep">|</span>
+        <span class="svc-item">VIDEO PRODUCTION</span><span class="svc-sep">|</span>
+        <span class="svc-item">SHOOTING FLOOR</span><span class="svc-sep">|</span>
+        <span class="svc-item">VIDEO EDITING</span><span class="svc-sep">|</span>
+        <span class="svc-item">VIDEO PRODUCTION</span><span class="svc-sep">|</span>
+        <span class="svc-item">SHOOTING FLOOR</span><span class="svc-sep">|</span>
+        <span class="svc-item">VIDEO EDITING</span><span class="svc-sep">|</span>
+        <span class="svc-item">VIDEO PRODUCTION</span><span class="svc-sep">|</span>
+        <span class="svc-item">SHOOTING FLOOR</span><span class="svc-sep">|</span>
+        <span class="svc-item">VIDEO EDITING</span><span class="svc-sep">|</span>
+        <span class="svc-item">VIDEO PRODUCTION</span><span class="svc-sep">|</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="services-image">
+    <div class="img-slide active" id="img-green"><img src="https://i.ibb.co/PGwb4Ybv/Raw-Green-Screen.png?w=900&q=80" alt="Green Screen"/></div>
+    <div class="img-slide" id="img-basic"><img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=900&q=80" alt="Video Editing"/></div>
+    <div class="img-slide" id="img-advanced"><img src="https://i.ibb.co/BHQ0V8yZ/Advanced-Reel-with-Background-Visuals.png?w=900&q=80" alt="Advanced Visuals"/></div>
+    <div class="img-slide" id="img-premium"><img src="https://i.ibb.co/nMhfjWNH/Premium-Reel-with-Subtitles-Visuals.png?w=900&q=80" alt="Premium Subtitles"/></div>
+  </div>
+  <div class="services-list">
+    <div class="service-row active" data-image="img-green" onclick="selectService(this)">
+      <h3 class="service-title">Raw Green Screen Reel Recording</h3>
+      <p class="service-desc">Basic reel recording package.
+What you get:
+• 30–45 sec raw video
+• Green screen background
+• No editing
+Best for: DIY creators</p>
+      <a href="https://pages.razorpay.com/pl_SYviBmPqkf9POb/view" class="buy-btn" onclick="event.stopPropagation()">Buy Now →</a>
+    </div>
+    <div class="service-row" data-image="img-basic" onclick="selectService(this)">
+      <h3 class="service-title">Basic Reel Editing Package</h3>
+      <p class="service-desc">Clean and professional content.
+What you get:
+• 30–45 sec edited reel
+• Background image + music
+• Smooth cuts
+Best for: Business promotion</p>
+      <a href="https://pages.razorpay.com/pl_SYvv5d7oEDRFMh/view" class="buy-btn" onclick="event.stopPropagation()">Buy Now →</a>
+    </div>
+    <div class="service-row" data-image="img-advanced" onclick="selectService(this)">
+      <h3 class="service-title">Advanced Reel with Background Visuals</h3>
+      <p class="service-desc">Engaging background visuals.
+What you get:
+• 30–45 sec reel
+• Background video visuals
+• Music + smooth transitions
+Best for: Brand promotions</p>
+      <a href="https://pages.razorpay.com/pl_SYw2VF7Chy5fcV/view" class="buy-btn" onclick="event.stopPropagation()">Buy Now →</a>
+    </div>
+    <div class="service-row" data-image="img-premium" onclick="selectService(this)">
+      <h3 class="service-title">Premium Reel with Subtitles &amp; Visuals</h3>
+      <p class="service-desc">Maximum engagement package.
+What you get:
+• 30–45 sec reel
+• Background visuals + transitions
+• Text captions &amp; subtitles
+• Fully polished output
+Best for: Ads, Influencers &amp; Brands</p>
+      <a href="https://pages.razorpay.com/pl_SYw65io7QAhmRf/view" class="buy-btn" onclick="event.stopPropagation()">Buy Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter-section" id="statsSection">
+  <div class="counter-header">
+    <h2 class="counter-title">Built on Trust. Proven in Production.<br>Used Worldwide.</h2>
+    <p class="counter-sub">Years of specialized service dedicated to film, brand, and digital production — delivering results that speak for themselves.</p>
+  </div>
+  <div class="counter-grid">
+    <div class="counter-item">
+      <div class="counter-number"><span class="count-up" data-target="15">0</span>+</div>
+      <div class="counter-label">Years of Industry Experience</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-number"><span class="count-up" data-target="1000">0</span>+</div>
+      <div class="counter-label">Happy Clients Served</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-number"><span class="count-up" data-target="3000">0</span>+</div>
+      <div class="counter-label">Reels &amp; Videos Produced</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo-text">
+        <div class="s-logo">B</div>
+        BLOSSOM
+      </div>
+      <p class="footer-desc">Building sustainable brands through creative video production, expert editing, and compelling storytelling. Kerala's trusted production partner.</p>
+    </div>
+    <div class="footer-col">
+      <h5 style="color:#ffffff;">Our Services</h5>
+      <ul class="footer-links">
+        <li><a href="#">Shooting Floor</a></li>
+        <li><a href="#">Video Editing</a></li>
+        <li><a href="#">Video Production</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5 style="color:#ffffff;">Policies</h5>
+      <ul class="footer-links">
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Refund &amp; Cancellation</a></li>
+        <li><a href="#">Cookie Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5 style="color:#ffffff;">Locate Us</h5>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div class="contact-text">
+          <strong>Head Office</strong>
+          Blossom Advertising, Media and Studio Floor, Kerala, India
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div class="contact-text"><a href="tel:+919946099469">+91 9946099469</a></div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <div class="contact-text"><a href="mailto:blossomitandmediaservices@gmail.com">blossomitandmediaservices@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5 style="color:#ffffff;">Connect With Us</h5>
+      <div class="social-grid">
+        <a href="https://www.instagram.com/blossomshootingfloor" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/blossom.ads.media" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@blossomads" class="social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-2.47 12.35 12.35 0 00-7.64 0A4.83 4.83 0 014.41 6.69 44.37 44.37 0 002 12a44.37 44.37 0 002.41 5.31 4.83 4.83 0 003.77 2.47 12.35 12.35 0 007.64 0 4.83 4.83 0 003.77-2.47A44.37 44.37 0 0022 12a44.37 44.37 0 00-2.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+        </a>
+        <a href="https://wa.me/919946099469" class="social-link" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom" style="grid-column:1/-1;">
+      <span>© 2026 Blossom Ads &amp; Media. All rights reserved.</span>
+      <span>Designed with ❤️ by Blossom Team</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const oc = document.getElementById('offcanvas');
+    oc.classList.toggle('open');
+    document.body.style.overflow = oc.classList.contains('open') ? 'hidden' : 'auto';
+  }
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  function resize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; draw(); }
+  function draw() {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0,0,w,h);
+    const bg = ctx.createLinearGradient(0,0,w,h);
+    bg.addColorStop(0,'#010d1e'); bg.addColorStop(.5,'#020f22'); bg.addColorStop(1,'#050d18');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+    for(let i=0;i<220;i++){
+      const x=Math.random()*w,y=Math.random()*h,r=Math.random()*1.3;
+      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${Math.random()*.75+.1})`; ctx.fill();
+    }
+    [{x:w*.52,y:h*.28,r:h*.75,c:'rgba(10,45,130,.5)'},{x:w*.74,y:h*.08,r:h*.62,c:'rgba(25,100,230,.55)'},
+     {x:w*.92,y:h*.52,r:h*.52,c:'rgba(0,120,255,.42)'},{x:w*.63,y:h*.72,r:h*.50,c:'rgba(5,30,110,.5)'}]
+    .forEach(b=>{ const g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r); g.addColorStop(0,b.c); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); });
+    ctx.save(); ctx.globalCompositeOperation='screen';
+    [[w*.38,h*.6],[w*.43,h*.33],[w*.51,h*.18],[w*.59,h*.36],[w*.66,h*.56],[w*.73,h*.28],[w*.81,h*.14],[w*.89,h*.42],[w*.96,h*.24]]
+    .forEach((p,i)=>{ const size=(i%3===0?100:65)+Math.random()*35,a=.10+(i%2)*.07; const g=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],size); g.addColorStop(0,`rgba(20,110,255,${a})`); g.addColorStop(.5,`rgba(10,65,190,${a*.5})`); g.addColorStop(1,'rgba(0,30,100,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p[0],p[1],size,0,Math.PI*2); ctx.fill(); });
+    ctx.restore();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function selectService(row) {
+    document.querySelectorAll('.service-row').forEach(r => r.classList.remove('active'));
+    document.querySelectorAll('.img-slide').forEach(i => i.classList.remove('active'));
+    row.classList.add('active');
+    document.getElementById(row.getAttribute('data-image')).classList.add('active');
+  }
+
+  let animated = false;
+  new IntersectionObserver(entries => {
+    if(entries[0].isIntersecting && !animated){
+      animated = true;
+      document.querySelectorAll('.count-up').forEach(el => {
+        const target = +el.dataset.target;
+        const step = Math.max(1, target / 120);
+        const tick = () => { const cur = +el.innerText; if(cur < target){ el.innerText = Math.min(Math.ceil(cur+step), target); setTimeout(tick,16); } else { el.innerText = target; } };
+        tick();
+      });
+    }
+  },{threshold:0.4}).observe(document.getElementById('statsSection'));
+</script>
+</body>
+</html>
